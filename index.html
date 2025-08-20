@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SMP IT Muhammadiyah Muara Teweh</title>
+  <meta name="description" content="Website resmi SMP ISLAM TERPADU Muhammadiyah Muara Teweh – informasi profil, berita, galeri, akademik, dan kontak." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary:#0d47a1; /* biru gelap */
+      --primary-600:#1565c0; /* biru */
+      --accent:#1976d2; /* biru sedang */
+      --bg:#ffffff;
+      --text:#0f172a; /* slate-900 */
+      --muted:#64748b; /* slate-500 */
+      --soft:#f1f5f9; /* slate-100 */
+      --ring: rgba(25,118,210,.35);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(13,71,161,.10);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,'Apple Color Emoji','Segoe UI Emoji';color:var(--text);background:var(--bg);scroll-behavior:smooth}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1100px,92%);margin-inline:auto}
+
+    /* Header */
+    header{
+      position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(10px);
+      border-bottom:1px solid #e2e8f0
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:42px;height:42px;border-radius:50%;box-shadow:var(--shadow)}
+    .brand strong{font-size:1.05rem;color:var(--primary)}
+    .menu{display:flex;gap:18px;align-items:center}
+    .menu a{padding:8px 12px;border-radius:10px;color:#0f172a;font-weight:600}
+    .menu a:hover{background:var(--soft)}
+    .cta{background:var(--primary);color:#fff;padding:10px 14px;border-radius:12px;box-shadow:var(--shadow)}
+
+    /* Mobile menu */
+    .hamburger{display:none;gap:6px;flex-direction:column}
+    .hamburger span{width:26px;height:3px;background:#0f172a;border-radius:2px}
+    @media(max-width:860px){
+      .menu{display:none;position:fixed;inset:64px 0 auto 0;flex-direction:column;padding:18px;background:#fff;border-bottom:1px solid #e2e8f0}
+      .menu.open{display:flex}
+      .hamburger{display:flex}
+    }
+
+    /* Hero */
+    .hero{position:relative;isolation:isolate}
+    .hero .bg{
+      position:absolute;inset:0;z-index:-1;
+      background:linear-gradient(180deg, rgba(13,71,161,.75),rgba(13,71,161,.35)), url('https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+    }
+    .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:72px 0;color:#fff}
+    .hero h1{font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.2;margin:0 0 10px}
+    .hero p{margin:0 0 16px;opacity:.95}
+    .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
+    .hero-card{background:#fff;color:var(--text);padding:18px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .hero-card h3{margin:0 0 6px}
+
+    /* Sections */
+    section{padding:64px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px}
+    .section-head h2{margin:0;font-size:clamp(1.2rem,2.4vw,1.8rem);color:var(--primary)}
+    .muted{color:var(--muted)}
+
+    /* Cards / grid */
+    .grid{display:grid;gap:18px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    @media(max-width:920px){
+      .hero .wrap{grid-template-columns:1fr}
+      .grid-3,.grid-2{grid-template-columns:1fr}
+    }
+    .card{background:#fff;border:1px solid #e2e8f0;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+    .card h3{margin:0 0 8px}
+
+    /* News */
+    .news-item{display:flex;gap:14px;border-bottom:1px dashed #e2e8f0;padding:14px 0}
+    .news-thumb{width:120px;height:80px;border-radius:12px;object-fit:cover}
+    .news-item:last-child{border:none}
+    .tag{font-size:.78rem;background:#e3f2fd;color:var(--primary-600);padding:4px 8px;border-radius:999px;font-weight:700}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .gallery img{aspect-ratio:4/3;object-fit:cover;border-radius:14px;cursor:pointer;transition:transform .2s}
+    .gallery img:hover{transform:scale(1.02)}
+    @media(max-width:800px){.gallery{grid-template-columns:repeat(2,1fr)}}
+
+    /* Akademik list */
+    .list{display:grid;gap:8px}
+    .list li{padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;background:#fff}
+
+    /* Contact */
+    .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+    @media(max-width:900px){.contact{grid-template-columns:1fr}}
+    .input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #cbd5e1;outline:none}
+    .input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border:none;padding:12px 16px;border-radius:12px;cursor:pointer;box-shadow:var(--shadow);font-weight:700}
+    .btn.secondary{background:#fff;color:var(--primary);border:1px solid var(--primary)}
+
+    /* Footer */
+    footer{background:#0b2e6d;color:#e2e8f0;padding:28px 0;margin-top:32px}
+    footer a{color:#e2e8f0}
+  </style>
+</head>
+<body>
+  <!-- Header / Nav -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="https://images.unsplash.com/photo-1519452575417-564c1401ecc0?q=80&w=300&auto=format&fit=crop" alt="Logo Sekolah" />
+        <div>
+          <strong>SMP IT Muhammadiyah Muara Teweh</strong><br>
+          <small class="muted">Modern • Islami • Berprestasi</small>
+        </div>
+      </div>
+      <nav>
+        <div class="hamburger" id="hamburger" aria-label="Buka menu" aria-expanded="false" role="button" tabindex="0">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="menu" id="menu">
+          <a href="#beranda">Beranda</a>
+          <a href="#profil">Profil</a>
+          <a href="#berita">Berita</a>
+          <a href="#galeri">Galeri</a>
+          <a href="#akademik">Akademik</a>
+          <a class="cta" href="#kontak">Kontak</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero / Beranda -->
+  <section class="hero" id="beranda">
+    <div class="bg" aria-hidden="true"></div>
+    <div class="container wrap">
+      <div>
+        <span class="badge">"Berakhlak Mulia, Berilmu, Berprestasi"</span>
+        <h1>Selamat Datang di SMP ISLAM TERPADU <br> Muhammadiyah Muara Teweh</h1>
+        <p>Sekolah menengah pertama dengan pendekatan terpadu antara iman, ilmu, dan teknologi untuk mencetak generasi unggul dan berkarakter.</p>
+        <a class="btn" href="#profil">Lihat Profil Sekolah</a>
+      </div>
+      <div class="hero-card">
+        <h3>Sambutan Kepala Sekolah</h3>
+        <p>Assalamu'alaikum warahmatullahi wabarakatuh. Selamat datang di website resmi sekolah kami. Semoga informasi yang tersaji dapat bermanfaat dan menjadi sarana kolaborasi antara sekolah, orang tua, dan masyarakat.</p>
+        <p><strong>- SITI NURULYAKIN,M.Pd </strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profil Sekolah -->
+  <section id="profil">
+    <div class="container">
+      <div class="section-head">
+        <h2>Profil Sekolah</h2>
+        <p class="muted">Visi, Misi, Sejarah, dan Struktur Organisasi</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Visi</h3>
+          <p>Menjadi sekolah Islam terpadu yang melahirkan generasi <em>khairu ummah</em> berakhlak mulia, unggul dalam prestasi akademik dan non-akademik, serta adaptif terhadap perkembangan teknologi.</p>
+          <h3>Misi</h3>
+          <ul class="list">
+            <li>Menanamkan aqidah dan akhlak mulia melalui pembiasaan dan teladan.</li>
+            <li>Menguatkan literasi, numerasi, dan kompetensi digital.</li>
+            <li>Mengembangkan potensi siswa melalui kegiatan akademik dan ekstrakurikuler.</li>
+            <li>Menjalin kemitraan dengan orang tua dan masyarakat.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Sejarah Singkat</h3>
+          <p>Didirikan sebagai wujud komitmen Persyarikatan Muhammadiyah untuk menghadirkan layanan pendidikan berkualitas di Muara Teweh, sekolah terus berkembang dengan dukungan guru profesional dan fasilitas yang memadai.</p>
+          <h3>Struktur Organisasi</h3>
+          <ul class="list">
+            <li>Kepala Sekolah</li>
+            <li>Wakil Kepala (Kurikulum, Kesiswaan, Sarpras)</li>
+            <li>Koordinator Keagamaan dan Ekstrakurikuler</li>
+            <li>Dewan Guru & Staf</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Berita & Pengumuman -->
+  <section id="berita">
+    <div class="container">
+      <div class="section-head">
+        <h2>Berita & Pengumuman</h2>
+        <a class="btn secondary" href="#" id="lihatSemua">Lihat Semua</a>
+      </div>
+      <div class="grid grid-2" id="newsList"></div>
+    </div>
+  </section>
+
+  <!-- Galeri -->
+  <section id="galeri">
+    <div class="container">
+      <div class="section-head">
+        <h2>Galeri Kegiatan</h2>
+        <p class="muted">Dokumentasi foto & video kegiatan sekolah</p>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <!-- Akademik -->
+  <section id="akademik">
+    <div class="container">
+      <div class="section-head">
+        <h2>Akademik</h2>
+        <p class="muted">Informasi kurikulum, program, dan ekstrakurikuler</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Kurikulum</h3>
+          <ul class="list">
+            <li>Merujuk Kurikulum Merdeka berbasis Proyek Profil Pelajar Pancasila.</li>
+            <li>Penguatan literasi, numerasi, dan adab Islami.</li>
+            <li>Integrasi sains & teknologi (coding, robotik dasar).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Program Unggulan</h3>
+          <ul class="list">
+            <li>Hafalan Juz Amma & Tahsin.</li>
+            <li>Kelas Literasi Digital & Keamanan Siber Dasar.</li>
+            <li>English & Arabic Day.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Ekstrakurikuler</h3>
+          <ul class="list">
+            <li>Pramuka, Tapak Suci, Futsal, Panahan.</li>
+            <li>Robotik, Desain Grafis, Jurnalistik.</li>
+            <li>Tilawah & Kaligrafi.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontak & Lokasi -->
+  <section id="kontak">
+    <div class="container">
+      <div class="section-head">
+        <h2>Kontak & Lokasi</h2>
+        <p class="muted">Silakan hubungi kami untuk informasi lebih lanjut</p>
+      </div>
+      <div class="contact">
+        <div class="card">
+          <form id="contactForm">
+            <label>Nama Lengkap</label>
+            <input class="input" name="name" required placeholder="Nama Anda">
+            <label style="margin-top:10px">Email</label>
+            <input class="input" type="email" name="email" required placeholder="email@contoh.com">
+            <label style="margin-top:10px">Pesan</label>
+            <textarea class="input" name="message" rows="5" required placeholder="Tulis pesan Anda..."></textarea>
+            <button class="btn" type="submit" style="margin-top:12px">Kirim Pesan</button>
+            <p id="formStatus" class="muted" style="margin-top:8px"></p>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Alamat</h3>
+          <p>Jl. Tumenggung Surapati No. 83 Kel. Melayu, Melayu, Kec. Teweh Tengah, Kab. Barito Utara Prov. Kalimantan Tengah</p>
+          <p><strong>Telepon:</strong> (0519) 123456 • <strong>Email:</strong> info@smpitmmt.sch.id</p>
+          <div style="border-radius:14px;overflow:hidden">
+            <!-- Ganti q= dengan alamat sekolah Anda -->
+            <iframe title="Peta Sekolah" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.258382095845!2d114.89662687496525!3d-0.9599225990308081!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2df977464f3db705%3A0x53f61f69f509a365!2sSMP%20IT%20MUHAMMADIYAH%20MUARA%20TEWEH!5e0!3m2!1sen!2sid!4v1755671617590!5m2!1sen!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center">
+      <small>© <span id="year"></span> SMP IT Muhammadiyah Muara Teweh. All rights reserved.</small>
+      <small>Warna dominan: Biru & Putih • Desain modern & ringan.</small>
+    </div>
+  </footer>
+
+  <!-- Modal untuk Galeri -->
+  <dialog id="lightbox" style="border:none;border-radius:16px;padding:0;max-width:min(1000px,92%);box-shadow:var(--shadow)">
+    <img id="lightboxImg" alt="Foto kegiatan" />
+    <form method="dialog" style="display:flex;justify-content:flex-end;padding:8px;background:#fff">
+      <button class="btn secondary">Tutup</button>
+    </form>
+  </dialog>
+
+  <script>
+    // Data contoh — Ubah/isi dari file CMS sederhana nanti
+    const NEWS = [
+      {
+        title: 'Penerimaan Peserta Didik Baru (PPDB) 2025',
+        date: '2025-08-01',
+        tag: 'Pengumuman',
+        img: 'https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?q=80&w=1200&auto=format&fit=crop',
+        excerpt: 'PPDB tahun ajaran 2025/2026 telah dibuka. Daftar melalui tautan resmi atau datang ke sekolah.'
+      },
+      {
+        title: 'Juara 1 Lomba Robotik Tingkat Kabupaten',
+        date: '2025-07-10',
+        tag: 'Berita',
+        img: 'https://images.unsplash.com/photo-1581093588401-16ec8a187a3b?q=80&w=1200&auto=format&fit=crop',
+        excerpt: 'Tim robotik SMP IT MMT meraih juara 1 pada ajang kompetisi robotik. Selamat untuk tim dan pembina!'
+      },
+      {
+        title: 'Pesantren Kilat Muharram',
+        date: '2025-07-05',
+        tag: 'Kegiatan',
+        img: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1200&auto=format&fit=crop',
+        excerpt: 'Kegiatan pembinaan keislaman dan karakter melalui pesantren kilat untuk seluruh siswa.'
+      }
+    ];
+
+    const GALLERY = [
+      'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1584697964199-10b8dc9b6e80?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1610484826917-0f101a7ffabb?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1546410531-bb4caa6b424d?q=80&w=1200&auto=format&fit=crop'
+    ];
+
+    // Helper format tanggal Indonesia
+    function formatDateISOtoID(iso){
+      const d = new Date(iso);
+      return d.toLocaleDateString('id-ID', {year:'numeric', month:'long', day:'numeric'});
+    }
+
+    // Render Berita
+    const newsList = document.getElementById('newsList');
+    function renderNews(list=NEWS){
+      newsList.innerHTML = list.map(n=>`
+        <article class="card news-item">
+          <img class="news-thumb" src="${n.img}" alt="${n.title}" loading="lazy" />
+          <div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <span class="tag">${n.tag}</span>
+              <small class="muted">${formatDateISOtoID(n.date)}</small>
+            </div>
+            <h3 style="margin:6px 0 4px">${n.title}</h3>
+            <p class="muted" style="margin:0">${n.excerpt}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Render Galeri
+    const gal = document.getElementById('gallery');
+    function renderGallery(){
+      gal.innerHTML = GALLERY.map(src=>`<img src="${src}" alt="Kegiatan sekolah" loading="lazy" />`).join('');
+    }
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    gal?.addEventListener('click', (e)=>{
+      if(e.target.tagName==='IMG'){
+        lightboxImg.src = e.target.src;
+        lightbox.showModal();
+      }
+    });
+
+    // Contact Form (demo tanpa backend)
+    const form = document.getElementById('contactForm');
+    const statusEl = document.getElementById('formStatus');
+    form?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      // Kirim via mailto sebagai alternatif tanpa backend
+      const mailto = `mailto:info@smpitmmt.sch.id?subject=Pesan dari ${encodeURIComponent(data.name)}&body=${encodeURIComponent(data.message + '\n\nEmail: ' + data.email)}`;
+      statusEl.textContent = 'Membuka aplikasi email Anda...';
+      window.location.href = mailto;
+      setTimeout(()=>statusEl.textContent='Jika email tidak terbuka, silakan kirim manual ke info@smpitmmt.sch.id', 1500);
+    });
+
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger');
+    const menu = document.getElementById('menu');
+    hamburger?.addEventListener('click',()=>{
+      const isOpen = menu.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Lihat semua berita (urutkan terbaru)
+    document.getElementById('lihatSemua')?.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const sorted = [...NEWS].sort((a,b)=> new Date(b.date)-new Date(a.date));
+      renderNews(sorted);
+    });
+
+    // Init
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderNews();
+    renderGallery();
+  </script>
+</body>
+</html>
